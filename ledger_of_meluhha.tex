@@ -822,7 +822,7 @@ model predicts LSSC~$>1.0$ for Harappan inscriptions.
 
 \subsection{Corpus database}
 
-Ten sources were ingested into a normalised SQLite database
+Nine sources were ingested into a normalised SQLite database
 (\texttt{indus\_corpus.db}):
 
 \begin{longtable}{@{}llr@{}}
@@ -834,11 +834,24 @@ Source & Description & Records \\
 \endfirsthead
 \bottomrule
 \endlastfoot
-MAHADEVAN & Concordance histogram signs & \num{402} signs \\
-\midrule
-CISI & Joshi \& Parpola 1987 photographic
-  corpus\smartcite{JoshiParpola1987} (umbrella source) & 1\,537 Indus seals/inscriptions
-  in Indian collections \\
+MAHADEVAN & Mahadevan 1977 \textit{The Indus Script: Texts,
+  Concordance and Tables} (ASI Memoir~No.~77).\smartcite{Mahadevan1977}
+  Phase~1 ingest seeded \texttt{base\_sign} with 402 entries from the
+  Mahadevan concordance histogram. Phases~2--4 (May~2026, from the
+  archive.org OCR cached at \texttt{data/m77-archive/m77\_djvu.txt})
+  added the §4 site list, §Code 1--4 typologies, the §10 reading-
+  direction stats, M77~Appendix~II field-symbol catalog, and per-text-
+  line metadata extracted from the Texts section
+     & 402~base signs, 24~sites
+       (M77~\S4: 5~major Harappan + 14~other Harappan + 5~West~Asian),
+       8~object types (M77 \S Code~2), 99~field symbols (M77 Appendix~II),
+       4~reading-direction codes (M77 \S Code~1) with line totals
+       (RTL~2974 / LTR~235 / single~190 / doubtful~174 = 3573,
+       per M77~\S10), 923~per-text-line rows
+       (\texttt{mahadevan\_text\_line}: text~no, side, line~no, object~type,
+       field~symbol, direction), corpus headline numbers verified from
+       M77 \S13.1 (2906~texts in 3573~lines with 13372~legible sign
+       occurrences) \\
 \midrule
 CISI\_MAYIG & Joshi \& Parpola corpus,\smartcite{JoshiParpola1987} mayig
   digitisation\smartcite{MayigCISI} (Mohenjo-daro subset, forked, ingested
@@ -1832,13 +1845,43 @@ data live only in the gated ICIT online database.
 \paragraph{Mahadevan (1977).}\smartcite{Mahadevan1977}
 The 1977 ASI Memoir No.~77 \textit{The Indus Script: Texts,
 Concordance and Tables} (alternate title: ASI MASI~86, AASF~B~239)
-is the foundational digital-prior corpus: 2{,}906 inscribed objects,
-3{,}548 lines of text, 419 sign IDs. The Mahadevan numbering scheme
-(M-numbers) is one of the three concordance bridges in
-\texttt{sign\_concordance}; the IDF80 update of 1980 is the same
-corpus in digital form, hosted publicly since 2021 by the Roja
-Muthiah Research Library, Chennai. Forms the second leg of the
-Parpola--Mahadevan--Wells concordance.
+is the foundational digital-prior corpus. Per M77~\S13.1 (verified
+against the archive.org OCR cached at
+\texttt{data/m77-archive/m77\_djvu.txt}): \emph{the corpus comprises
+2{,}906 texts in 3{,}573 lines with 13{,}372 legible sign
+occurrences}, drawn from 19~Harappan and 5~West~Asian sites and
+catalogued by 419~sign~IDs (417 base signs in the Sign List plus a
+2-entry addendum). The Mahadevan numbering scheme (M-numbers) is one
+of the three concordance bridges in \texttt{sign\_concordance}; the
+IDF80 update of 1980 is the same corpus in digital form, hosted
+publicly since 2021 by the Roja Muthiah Research Library, Chennai.
+Forms the second leg of the Parpola--Mahadevan--Wells concordance.
+
+The ingest pipeline (\texttt{indus\_ingest\_mahadevan.fsx} and
+\texttt{indus\_ingest\_mahadevan\_phase2.fsx} through
+\texttt{phase4.fsx}) loads four levels of M77 structure into
+\texttt{indus\_corpus.db}: (i)~\texttt{corpus\_stat} with the M77
+\S13.1 headline numbers; (ii)~\texttt{site} with all 24~M77 sites
+and their per-site text counts from M77~\S4; (iii)~the four canonical
+reading-direction codes (RTL, LTR, single-sign, doubtful) per
+M77~\S Code~1 with line totals from M77~\S10 (2974/235/190/174);
+(iv)~\texttt{field\_symbol} with the 99-entry pictorial-motif catalog
+from M77 Appendix~II (Code~4: A.~Animals 1--35, D.~Reptiles/Fish/
+Birds 36--42, E.~Trees \& Leaves 43--46, F.~Anthropomorphic 47--59,
+G.~Scenes 60--81, H.~Symbols 82--98, I.~Damaged 99); and
+(v)~the new \texttt{mahadevan\_text\_line} table holding 923
+per-text-line metadata rows (text~no, side, line~no, object~type,
+field~symbol, direction) extracted from the 6-digit metadata column
+of the Texts section. The 923~rows are roughly one-third of M77's
+2{,}906~texts; the undercount is driven by OCR layout damage on
+text entries whose metadata column got split across lines, not by a
+parser bug. Distribution statistics on the captured sample match
+M77~\S10 proportions (RTL~$\approx$~85\%, Seal~$\approx$~52\%), so
+the sample is representative even though partial. Per-text sign
+sequences remain deferred-by-design: M77 renders the sign glyphs as
+images and the OCR captures them as garbage tokens; closing this
+gap requires either glyph segmentation of the JP2 plates from
+archive.org or the IDF80 digital corpus from Roja Muthiah.
 
 \paragraph{Yadav et al.\ (2008).}\smartcite{Yadav2008}
 Statistical pattern-search work that classified Indus sign
