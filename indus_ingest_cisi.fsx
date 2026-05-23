@@ -1,5 +1,8 @@
 #!/usr/bin/env -S dotnet fsi
 // SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Database — CISI mayig corpus + Parpola sign concordance ingest
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
 // Ingest CISI corpus JSON from the mayig digitisation into indus_corpus.db.
 //
 // Source: mayig/indus-valley-script-corpus (forked to chanakyan/)

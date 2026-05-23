@@ -1,7 +1,13 @@
 #!/usr/bin/env -S dotnet fsi
-// Indus Barcode Decoder — codebook as frozen typed records, zero DB dependency
-// Third Buyer Advisory — Rajeshkumar Venugopal, April 2026
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Decode — codebook decode demonstration on synthetic sign sequences
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
+// DEMONSTRATION only. The results in §The Decode of the paper come
+// from indus_tn_decoder.fsx over real CISI data. This script exists
+// to exercise the frozen codebook on synthetic sign sequences.
+//
+// Indus Barcode Decoder — codebook as frozen typed records, zero DB dependency.
 //
 // Usage:
 //   dotnet fsi indus_decoder.fsx

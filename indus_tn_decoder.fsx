@@ -1,7 +1,10 @@
 #!/usr/bin/env -S dotnet fsi
-// Tamil Nadu Potsherd Decoder — cross-corpus resolution using REAL data
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Decode — TN-potsherd to IVC cross-corpus decode over real CISI sign sequences
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
+// Tamil Nadu Potsherd Decoder — cross-corpus resolution using REAL data.
 // Codebook from frozen typed records; corpus from SQLite at runtime.
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
 //
 // Usage:
 //   dotnet fsi indus_tn_decoder.fsx <corpus-db>

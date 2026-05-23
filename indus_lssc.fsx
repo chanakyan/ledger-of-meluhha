@@ -1,7 +1,10 @@
 #!/usr/bin/env -S dotnet fsi
-// Indus Valley Script — transition matrix + LSSC-style metrics
-// Data: logo-syllabic Tamil sentences as Indus script proxy corpus
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Database — LSSC (Latent Structural State Contraction) analysis on the proxy corpus
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
+// Indus Valley Script — transition matrix + LSSC-style metrics.
+// Data: logo-syllabic Tamil sentences as Indus script proxy corpus.
 //
 // Usage:
 //   dotnet fsi indus_lssc.fsx <corpus-csv> <output-db>

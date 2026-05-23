@@ -1,5 +1,8 @@
 #!/usr/bin/env -S dotnet fsi
 // SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Decode — Bigram structure: mapped vs unmapped signs
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
 // indus_bigram.fsx — Bigram structure analysis: mapped vs unmapped signs.
 //
 // Tests whether unmapped signs show phonetic (alphabetic) structure

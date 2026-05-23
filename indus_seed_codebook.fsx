@@ -1,7 +1,10 @@
 #!/usr/bin/env -S dotnet fsi
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Hypothesis — cargo-tag codebook seed (weight tiers, commodities, routes, merchant marks, sign roles)
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
 // Seed the Indus codebook database — single source of truth for all
 // sign-to-field mappings, weight tiers, commodities, routes, merchants.
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
 //
 // Usage:
 //   dotnet fsi indus_seed_codebook.fsx <output-db>
@@ -78,8 +81,13 @@ CREATE TABLE positional_rule (
 
 // === SEED DATA ===============================================================
 
+// Base unit from Hemmy 1931 (in Marshall Vol. II Appendix XIV);
+// see ledger_of_meluhha.tex §The Material Record / §The weight system, line ~303.
 let baseUnit = 0.856
 
+// Table tab:weights (§The Material Record / §The weight system).
+// Binary series (×1…×64) for precious/indivisible goods;
+// decimal series (×160…×1000) for bulk cargo. Paper line ~312.
 let weightTiers = [|
     // Binary series — precious/indivisible goods
     (1,    baseUnit,         "binary",  "Gold dust, gem weights")
@@ -96,6 +104,11 @@ let weightTiers = [|
     (1000, 1370.0,           "decimal", "Bulk grain")
 |]
 
+// Commodity prior. Anchored by Table tab:commodity-dist
+// (§The Decode / §Mass decode, paper line ~1023) which reports
+// commodity assignments across the 179 mayig-CISI inscriptions.
+// jar (M342) is independently the most-frequent sign in Mahadevan
+// (~10% of corpus); see paper §The Hypothesis, lines 983 & 1616.
 let commodities = [|
     ("jar",       "JAR GOODS",      "sesame oil/grain/resin",        "S-342 ~10% corpus")
     ("iron",      "IRON GOODS",     "Tamil Nadu supply corridor",    "fish sign")
@@ -107,6 +120,11 @@ let commodities = [|
     ("gold",      "GOLD",           "jewellery",                     "south India source")
 |]
 
+// Route terminals. See §The Hypothesis / §The barcode analogy
+// for the field-position argument; route distribution observed
+// in Table tab:route-dist (§The Decode, paper line ~1129).
+// Mesopotamia / Dilmun / Magan are the three external corridors
+// attested in Akkadian receipts; North/South are internal.
 let routes = [|
     ("mesopotamia",    "MESOPOTAMIA",  "Ur / Kish / Tell Asmar")
     ("dilmun",         "DILMUN",       "Bahrain entrepot")
@@ -119,6 +137,10 @@ let quantityCodes = [|
     (10, 1); (11, 2); (12, 5); (13, 10); (14, 20); (15, 50)
 |]
 
+// Merchant marks (guild iconography). See §The Hypothesis /
+// §Field structure for the role of motif as merchant identifier.
+// Unicorn is the dominant motif in the IVC iconographic corpus.
+// TODO: cite paper table for merchant-mark distribution if added.
 let merchantMarks = [|
     ("unicorn",    "UNICORN GUILD",    "dominant trading house, most common motif")
     ("bull",       "BULL GUILD",       "")
@@ -127,6 +149,12 @@ let merchantMarks = [|
     ("rhinoceros", "RHINOCEROS GUILD", "")
 |]
 
+// Sign -> field-role assignment (the codebook proper).
+// Anchored by Table tab:bridge (§The Decode, paper line ~1278):
+// "Parpola signs resolved to codebook roles via concordance bridge".
+// 28 of ~417 Mahadevan signs mapped to field roles (paper line 2268).
+// Mahadevan numbers as keys; the Parpola->Mahadevan bridge is in
+// the sign_concordance table (§The Database / §Corpus database).
 let signRoles = [|
     // Commodity signs
     (342, "commodity",  Some "jar",       None)
@@ -163,6 +191,10 @@ let signRoles = [|
     (267, "structural", None, None)
 |]
 
+// Positional priors. See §The Corpus / §Positional asymmetry
+// and §The Hypothesis / §Field structure: commodity at left,
+// terminal (route) at right, structural in interior.
+// Yadav et al. 2008 is the methodological precedent (paper §Sources).
 let positionalRules = [|
     ("first", "commodity")
     ("last",  "terminal")

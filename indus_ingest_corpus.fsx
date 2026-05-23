@@ -1,7 +1,10 @@
 #!/usr/bin/env -S dotnet fsi
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Database — bulk Indus corpus ingest (Mahadevan/Wells base signs + sites + morphological parallels)
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
 // Ingest Indus corpus data into normalized SQLite database.
-// Schema verified by Alloy: spec/indus_corpus.als (9/9 UNSAT)
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
+// Schema verified by Alloy: spec/indus_corpus.als (9/9 UNSAT).
 //
 // Usage:
 //   dotnet fsi indus_ingest_corpus.fsx <indus-valley-dir> <output-db>

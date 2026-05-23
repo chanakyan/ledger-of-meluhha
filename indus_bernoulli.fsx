@@ -1,8 +1,10 @@
 #!/usr/bin/env -S dotnet fsi
-// Bernoulli Independence Argument — numerical verification
-// Five independent data paths, joint probability under H0
-// Third Buyer Advisory — Rajeshkumar Venugopal, April 2026
-// Conforms to: spec/fsharp/reference/fsharp_coding_standard.tex
+// SPDX-License-Identifier: BSD-2-Clause
+// Implements: Ledger of Meluhha §The Statistics — Statistical independence of the decode (Bernoulli joint probability)
+// Coding standard: spec/fsharp/reference/fsharp_coding_standard.tex
+//
+// Bernoulli Independence Argument — numerical verification.
+// Five independent data paths, joint probability under H0.
 //
 // Usage:
 //   dotnet fsi indus_bernoulli.fsx
