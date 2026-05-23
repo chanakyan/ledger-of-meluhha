@@ -2,7 +2,7 @@
 
 **Indus Valley Script as Metrological Accounting Code**
 
-Working paper + reproducibility artifact.
+Research book + reproducibility artifact.
 
 [![License: BSD-2-Clause (human)](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE-AI.tex)
 [![AI use: prohibited](https://img.shields.io/badge/AI%20use-prohibited-red.svg)](ai.txt)
@@ -19,7 +19,7 @@ Two Mohenjo-daro seals (M-52A, M-148A) decoded end-to-end from real CISI sign-se
 
 Mass decode across 179 inscriptions: 65% commodity assignment, 21% route assignment.
 
-Independent research. No peer-review track. Verification protocol is in §For Journalists of the paper: any quantitative claim is reproducible from the SQLite database in under ten minutes using `sqlite3` and no credentials.
+Independent research. No peer-review track. Verification protocol is in §For Journalists of the book: any quantitative claim is reproducible from the SQLite database in under ten minutes using `sqlite3` and no credentials.
 
 ## Run it
 
@@ -63,29 +63,45 @@ sqlite3 indus_lssc.db     "SELECT class, COUNT(*), ROUND(AVG(entropy),4)
 ## Repo layout
 
 ```
-ledger_of_meluhha.tex          The paper. LuaLaTeX. 22 pages.
+ledger_of_meluhha.tex          The book. LuaLaTeX. 77 pages.
 README.tex                     Long-form README (this file is the short version).
 description.txt                One-screen summary.
 
 IndusCodebookTypes.fsx         Frozen typed codebook records (read path).
-indus_decoder.fsx              Cargo-tag decoder. No args, no DB.
-indus_tn_decoder.fsx           Tamil Nadu cross-corpus decoder.
-indus_ingest_corpus.fsx        Builds indus_corpus.db from sources (write path).
+indus_decoder.fsx              Cargo-tag decoder demonstration. No args, no DB.
+indus_tn_decoder.fsx           Tamil Nadu cross-corpus decoder over real CISI data.
+indus_seed_codebook.fsx        Seeds indus_codebook.db (write path).
 indus_lssc.fsx                 Transition entropy, LSSC scores.
 indus_bernoulli.fsx            Independence argument.
-indus_seed_codebook.fsx        Seeds indus_codebook.db (write path).
+indus_bigram.fsx               Bigram structure: mapped vs unmapped signs.
+
+indus_ingest_corpus.fsx        Bulk corpus ingest (write path).
+indus_ingest_cisi.fsx          CISI mayig + Parpola concordance ingest.
+indus_ingest_mahadevan.fsx     Mahadevan 1977 Phase 1: corpus_stat + bibliography.
+indus_ingest_mahadevan_phase2.fsx   Phase 2: 24 sites + 8 object types + 4 reading-dir codes + 4 dir stats.
+indus_ingest_mahadevan_phase3.fsx   Phase 3: 923 per-text-line metadata rows + corpus_stat corrections.
+indus_ingest_mahadevan_phase4.fsx   Phase 4: 99 field_symbol catalog + CISI Vol. 1/2 bibliography.
+indus_fuls2022_to_sqlite.fsx   Fuls 2022 corpus metadata ingest.
+wells2015_to_sqlite.fsx        Wells 2015 sign-role/volumetric/biblio ingest.
+wells2015_tables_to_sqlite.fsx Wells 2015 tabular data ingest.
+icit_help_to_sqlite.fsx        Fuls 2019 ICIT help PDF ingest.
+cisi_ocr_to_sqlite.fsx         CISI Vol. 1 OCR ingest (Tesseract artefact metadata).
+cisi_ocr_cleanup_to_sqlite.fsx CISI OCR cleanup pass.
 
 hydra/                         SqlHydra v4 config + generated .fs types.
 spec/indus_corpus.als          Alloy 6 spec — 16 assertions, all UNSAT @ scope 6.
 spec/fsharp/, spec/latex/, ... AI instruction contracts (coding standards).
 
 indus_codebook.db              Codebook (frozen).
-indus_corpus.db                Normalised corpus, 2,373 signs across 5 sources.
+indus_corpus.db                Normalised corpus, 2,769 base signs across 9 sources, 8,647 sign occurrences,
+                               179 CISI inscriptions, 396 Parpola concordance entries, 109 sites, 41 artefact
+                               types, 99 field symbols, 923 mahadevan_text_line rows.
 indus_lssc.db                  Latent-structural-state-contraction data.
 
 data/morphological-parallels/  Tamil Nadu ↔ IVC parallels from Rajan & Sivanantham.
 data/tamil-treebank/           Tamil Treebank v0.1 (control corpus).
 data/source-papers/            Reference paper TeX sources.
+data/m77-archive/              Mahadevan 1977 + CISI Vol. 1/2 OCR text (archive.org cache).
 
 ledger-of-meluhha.html         Interactive dashboard (single HTML file).
 src/ledger.ts                  TypeScript source for the dashboard.
@@ -113,8 +129,8 @@ Overleaf:
 
 ```
 Venugopal, R. (2026). The Ledger of Meluhha: Indus Valley
-Script as Metrological Accounting Code. Working Paper.
-Third Buyer Advisory LLC.
+Script as Metrological Accounting Code. Independent research
+book. Third Buyer Advisory LLC.
 ```
 
 DOI: see Zenodo deposit.

@@ -2,11 +2,11 @@ The Indus Valley script (c. 2600-1900 BCE) is a metrological cargo-tag system, n
 
 Two Mohenjo-daro seals (M-52A, M-148A) decoded end-to-end from real CISI sign-sequence data through the Parpola-Mahadevan concordance into a metrological codebook. Both produce jar goods as commodity -- independently the most frequent sign in the Mahadevan corpus (~10% of all occurrences). M-52A produces a Mesopotamia route marker, consistent with its findspot at the primary IVC export hub. Neither result is circular.
 
-20 morphological parallels between Tamil Nadu Iron Age potsherds and IVC seals transcribed from Rajan & Sivanantham (2025). 18 pending -- Harappa/Kalibangan/Rojdi data not yet in the open CISI corpus.
+20 morphological parallels between Tamil Nadu Iron Age potsherds and IVC seals transcribed from Rajan & Sivanantham (2025). 18 still pending decode -- the Harappa / Kalibangan / Rojdi sign sequences require glyph segmentation of the CISI Vol. 1 / Vol. 2 plates (the OCR text for both volumes is cached in repo at data/m77-archive/, but the sign glyphs OCR as image-garbage).
 
-Normalised SQLite corpus database: 2,373 signs from 5 sources, 179 CISI inscriptions, 397 concordance entries, 600 Tamil proxy inscriptions. Schema verified by Alloy 6: 16 assertions, all UNSAT at scope 6, zero counterexamples.
+Normalised SQLite corpus database: 2,769 base signs across 9 sources, 8,647 sign occurrences, 179 CISI inscriptions (Mohenjo-daro M-1A to M-184A), 396 Parpola->Mahadevan/Wells concordance entries, 600 Tamil proxy inscriptions, 20 cross-corpus morphological parallels. Mahadevan 1977 (ASI Memoir No. 77) ingested from archive.org OCR in four phases: 24 sites with per-site text counts (M77 §4), 8 object types (M77 §Code 2), 99 field symbols (M77 Appendix II), 4 reading-direction codes with line totals (M77 §10, RTL 2974 / LTR 235 / single 190 / doubtful 174 = 3573), 923 per-text-line metadata rows extracted from the Texts section, headline corpus stats verified from M77 §13.1 (2906 texts in 3573 lines with 13372 legible sign occurrences). Schema verified by Alloy 6: 16 assertions, all UNSAT at scope 6, zero counterexamples.
 
-Five F# scripts (dotnet fsi): codebook seeder, corpus ingestion, LSSC transition entropy analysis, IVC cargo-tag decoder, Tamil Nadu cross-corpus decoder. Codebook frozen as typed F# records generated once by SqlHydra v4 -- decoder runs with zero database dependency. CMake build system with loud dependency checks. All claims queryable with sqlite3. All computations reproducible with dotnet fsi.
+Seventeen F# scripts (dotnet fsi) across the ingest, decode, and analysis pipeline: codebook seeder; corpus / CISI / Wells / ICIT / Fuls 2022 / Mahadevan 1977 (4 phases) ingests; LSSC transition entropy analysis; IVC cargo-tag decoder; Tamil Nadu cross-corpus decoder; Bernoulli independence calculation; bigram analysis. Codebook frozen as typed F# records generated once by SqlHydra v4 -- decoder runs with zero database dependency. CMake build system with loud dependency checks. All claims queryable with sqlite3. All computations reproducible with dotnet fsi.
 
 The Indus decode pipeline produces its result through five independent data paths: corpus frequency, concordance shape matching, findspot geography, cross-corpus overlap, and physical weight calibration. None shares a common error source. Under generous per-path bounds favouring the null hypothesis, the joint probability that all five convergences are coincidental is 3.1 x 10^-5, one chance in thirty-two thousand. The same Bernoulli independence structure that rules out universal stratigraphic disturbance across Tamil Nadu at 10^-7 rules out coincidental decode at 10^-5. The cargo-tag model is not proven. But the hypothesis that these convergences are accidental requires a one-in-thirty-two-thousand coincidence across data sources that do not talk to each other. Noise scatters. Signal clusters. The decode clusters.
 
@@ -19,6 +19,6 @@ Keywords: Indus Valley, Harappan script, metrological accounting, Bronze Age tra
 License: BSD-2-Clause for human use; AI ingestion / training / fine-tuning / RAG / inference prohibited under contract law.
 
 Upload files:
-1. ledger_of_meluhha.pdf (21 pages)
+1. ledger_of_meluhha.pdf (77 pages)
 2. ledger_of_meluhha_overleaf.zip (tex + citations.lua -- set compiler to LuaLaTeX)
 3. ledger_of_meluhha_dashboard.zip (html + corpus db)

@@ -1547,7 +1547,18 @@ Net: 9~of~18 located, 9~remain pending. The author has formally
 requested ICIT subscription access to obtain the sign sequences
 for the located 9; that request is pending as of 2026-05-02.
 The Vol.~2/3 entries require either Vol.~2 (Shah~\&~Parpola~1991)
-or Vol.~3 (Parpola~et~al.~2010) ingest, neither yet attempted.
+or Vol.~3 (Parpola~et~al.~2010) ingest. \textbf{Update 2026-05-23:}
+Vol.~2 OCR is now cached at
+\texttt{data/m77-archive/cisi\_pakistan\_djvu.txt} (archive.org
+identifier
+\texttt{TheIndusScript.TextConcordanceAndTablesIravathanMahadevan}).
+Bibliography metadata for Vol.~1 and Vol.~2 is loaded into
+\texttt{bibliography\_reference} by Phase~4 of the Mahadevan
+ingest. Per-seal sign sequences remain blocked by the same
+image-OCR-as-garbage problem as the M77 Texts section; either
+glyph segmentation of the JP2 plates or the IDF80 digital
+concordance is needed to close the gap. Vol.~3 (Parpola~2010
+supplement) is not yet sourced.
 
 \subsection{Additional Mohenjo-daro parallels}
 
@@ -1571,7 +1582,7 @@ PDF the author distributes. The data referenced in those promised
 indices lives only in the ICIT online database
 (\texttt{caddy.igg.tu-berlin.de})\smartcite{WellsFuls2006},
 which Fuls states is reachable by paid subscription
-(25~EUR/month). The author of this paper has purchased the book
+(25~EUR/month). The author of this book has purchased Fuls~2022
 twice and has formally requested ICIT subscription access; that
 request is pending as of 2026-05-02. Independent verification on
 2026-05-02 found the database server unreachable
@@ -1748,9 +1759,11 @@ The present work sits against four reference points: the two
 pillars of the 100-year stalemate, the failed bridge between them,
 and the closest-in-spirit accounting proposal. The full bibliography
 is materialised in
-\texttt{indus\_corpus.db.bibliography\_reference} (14 rows across
-three source\_codes: Wells 2015 ingest, Fuls 2019 ICIT help PDF
-ingest, and the original ingest of this paper's references).
+\texttt{indus\_corpus.db.bibliography\_reference} (17 rows across
+five source\_codes: Wells 2015 ingest, Fuls 2019 ICIT help PDF
+ingest, Mahadevan 1977 ingest (Phase 1), CISI Vol.\,1/2
+references (Phase 4), and the original ingest of this book's
+references).
 The paragraphs below summarise each strand at chapter scale.
 
 \paragraph{Parpola (1994, 2008) --- Path~A in canonical form.}\smartcite{Parpola1994}\smartcite{Parpola2008}
@@ -2129,7 +2142,7 @@ $n$ & Compounding base & Variant & Noun (human) & Noun (neuter) \\
 \noindent
 The full table is in
 \texttt{indus\_corpus.db.dravidian\_numeral} (source\_code =
-\texttt{WELLS2015}, 11~rows). Source-of-truth for the paper's claim
+\texttt{WELLS2015}, 11~rows). Source-of-truth for the book's claim
 that proto-Dravidian provides a polyvalence mechanism is now
 machine-verifiable rather than philosophical.
 
@@ -2856,8 +2869,8 @@ Ingest scripts share four further conventions:
   \texttt{// Coding standard: spec/fsharp/reference/fsharp\_coding\_standard.tex}
   immediately under the SPDX line.
 \item Records over tuples (T1): hardcoded data tables that mirror
-  paper tables are typed F\# records, not tuples. The record name
-  matches the table label in the paper.
+  book tables are typed F\# records, not tuples. The record name
+  matches the table label in the book.
 \item Idempotent UPSERT: every \texttt{INSERT} carries
   \texttt{ON CONFLICT \ldots DO UPDATE} so re-running a script
   against an already-populated database is a no-op rather than a
