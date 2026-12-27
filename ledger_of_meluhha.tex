@@ -2027,6 +2027,213 @@ enumerations simultaneously, not just the local mayig
 digitisation.
 
 %%% ===================================================================
+\section{The Null Model}\label{sec:null}
+
+The Bernoulli argument in \S The Statistics multiplies five
+probabilities. Those probabilities are assigned by argument, not
+measured. This section measures. It asks one question of the
+codebook: does it do anything on the real corpus that a
+\emph{random} codebook of the same shape would not?
+
+The test is \texttt{indus\_null\_test.fsx}. It reads the same 179
+CISI inscriptions,\smartcite{MayigCISI} the same Parpola$\to$Mahadevan
+concordance, and the same \texttt{sign\_role} table the decoder
+uses, resolves every sign exactly as \texttt{indus\_tn\_decoder.fsx}
+does, and then compares the real codebook against 10{,}000 random
+codebooks per test. The random seed is fixed, so the output is
+deterministic.
+
+\begin{verbatim}
+dotnet fsi indus_null_test.fsx indus_corpus.db indus_codebook.db
+\end{verbatim}
+
+\subsection{Three kinds of null}
+
+\begin{description}
+\item[Uniform.] Draw as many commodity and route signs as the real
+  codebook has (among signs that occur in the corpus), uniformly
+  at random.
+\item[Frequency-matched.] Replace each real codebook sign with a
+  random sign of similar corpus frequency (within six rank places).
+  This controls for the obvious confound: a codebook that picks
+  frequent signs gets high coverage whatever the signs mean.
+\item[Top-sign included.] M342 is the most frequent sign by a wide
+  margin (99 occurrences against 76 for the runner-up), so nothing
+  can stand in for it at matched frequency. This null keeps M342
+  and randomises the other commodity signs.
+\end{description}
+
+\subsection{Results}
+
+\begin{longtable}{@{}p{0.42\linewidth}rrr@{}}
+\caption{Real codebook against random codebooks
+  (10{,}000 draws each). $p$ is the share of random codebooks that
+  score at least as high as the real one.}
+\label{tab:null}\\
+\toprule
+Test & Real & Null median & $p$ \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+Published mass decode reproduced & 117 / 37 / 28 & --- & --- \\
+\midrule
+Commodity coverage, uniform null & 117 & 16 & 0.0007 \\
+Commodity coverage, top-sign included & 117 & 98 & 0.029 \\
+Commodity coverage, top-sign + frequency-matched & 117 & 110 & 0.095 \\
+\midrule
+Route coverage, uniform null & 37 & 10 & 0.079 \\
+Route coverage, frequency-matched & 37 & 29 & 0.40 \\
+\midrule
+Commodity \emph{and} route in one text, frequency-matched & 28 & 11 & 0.17 \\
+\midrule
+Route signs at a text edge, frequency-matched & 16\% & 16\% & 0.48 \\
+\end{longtable}
+
+\paragraph{What the table says.}
+
+\begin{enumerate}
+\item \textbf{The pipeline is honest.} The published 117 / 37 / 28
+  reproduces exactly from the database.
+\item \textbf{Commodity coverage is one sign.} M342 alone covers
+  94 of the 179 inscriptions, 80\% of all commodity hits. Once a
+  random codebook is allowed the same sign, it reaches the same
+  coverage ($p = 0.095$). The label ``jar'' plays no part in the
+  number; any label on M342 would score 52\%.
+\item \textbf{Route coverage is chance.} Frequency-matched random
+  signs reach the route figure 40\% of the time.
+\item \textbf{Commodity and route do not travel together.} 28
+  inscriptions carry both against 24.2 expected if the two were
+  independent (ratio 1.16, $p = 0.17$). A cargo tag should bind
+  them.
+\item \textbf{The terminal field is not terminal.} The three F5
+  route signs that occur in the corpus sit at a text edge 16\% of
+  the time; the corpus average for any sign is 17\%.
+\item \textbf{The sign that \emph{is} terminal is called a
+  commodity.} M342 sits at one edge in 78\% of its occurrences.
+  The mayig digitisation stores signs in impression order; with
+  the right-to-left reading reported by Mahadevan and
+  Fuls,\smartcite{Mahadevan1977}\smartcite{Fuls2022} that edge is the
+  \emph{end} of the text. M342 behaves as the terminal sign. The
+  codebook gives the terminal role to signs that behave like
+  ordinary signs, and the commodity role to the sign that behaves
+  like a terminal. (Results 1--5 do not depend on reading
+  direction; result 6 does.)
+\end{enumerate}
+
+\subsection{Verdict}
+
+On the 179 digitised Mohenjo-daro inscriptions, the semantic
+assignments of the codebook cannot be distinguished from a random
+codebook of the same shape. The five-path joint probability of
+$3.1 \times 10^{-5}$ in \S The Statistics should therefore be read
+as the product of five assumed bounds, not as a measured result.
+The cargo-tag model is not refuted as a family of hypotheses; this
+codebook is not supported by this corpus.
+
+Two qualifications. The corpus is one site and 179 texts, so the
+test has limited power. And the decoder resolves each Parpola sign
+to the \emph{first} Mahadevan number in the concordance; a
+one-to-many concordance makes that a choice, not a fact.
+
+\section{What a Decode Would Require}\label{sec:decode-requires}
+
+A decipherment is a claim that a reading predicts something it was
+not built from. Every accepted decipherment --- Egyptian, Linear~B,
+Maya --- crossed that line with evidence the decipherer did not
+choose. What follows is what that evidence would look like for the
+Indus script, ordered from the cheapest to the hardest to get.
+
+\subsection{1. A gate every codebook must pass}
+
+\texttt{indus\_null\_test.fsx} becomes a build gate. Any revision
+of \texttt{sign\_role} must beat the frequency-matched null at
+$p < 0.01$ on coverage, co-occurrence and position, or it is not
+reported as a decode. This costs nothing and stops a frequent sign
+from being mistaken for a meaning.
+
+\subsection{2. Pre-registration}
+
+Freeze the codebook, publish its SHA-256 hash with the date, and
+write down \emph{before} decoding what a hit looks like on texts the
+codebook has never seen. The held-out set already exists: the 18
+pending parallels and the Harappa, Kalibangan and Rojdi texts. A
+codebook tuned on Mohenjo-daro that predicts Harappa is evidence. A
+codebook tuned on everything is a description.
+
+\subsection{3. The whole corpus, open}
+
+179 texts is about 6\% of the 2{,}906 texts Mahadevan
+catalogued.\smartcite{Mahadevan1977} Needed:
+
+\begin{itemize}
+\item Glyph segmentation of the CISI Vol.~1 and Vol.~2 plates, so
+  the non-Mohenjo-daro texts enter \texttt{cisi\_inscription}.
+\item A sign-level concordance that records one-to-many mappings as
+  alternatives, and a decoder that carries the ambiguity instead of
+  taking the first match.
+\item Open access to the full ICIT corpus,\smartcite{Fuls2022} or an
+  independent digitisation of equivalent scope.
+\end{itemize}
+
+\subsection{4. Structure before meaning}
+
+Before any sign is given a meaning, the field structure itself must
+be recovered from the data and shown to beat a null: which signs
+are text-final, which are text-initial, which pairs bind. The test
+above already shows one structural fact the codebook must explain:
+M342 is the dominant text-final sign. A model whose F5 field does
+not contain the corpus's most terminal sign has its field order to
+fix first. The structural question --- language, accounting code,
+or something else --- is contested in the
+literature,\smartcite{Rao2009}\smartcite{FSW2004} and a decode must
+win that argument on positional data, not assume it.
+
+\subsection{5. Tests the cargo-tag model can fail}
+
+The model makes physical predictions that archaeology can check
+without any reading of the signs:
+
+\begin{itemize}
+\item \textbf{Findspot bias.} Indus seals found in Mesopotamia and
+  the Gulf should over-represent the signs assigned to those routes,
+  compared with seals found at home (falsification criterion~4 of
+  \S The Falsification). This needs only the findspot list and the
+  sign sequences.
+\item \textbf{Sealings and packaging.} If seals tagged cargo, clay
+  sealings should carry impressions of sacks, cords, jar mouths or
+  bales on the reverse, and the ``commodity'' sign should predict
+  the packaging type. Sealing reverses are recorded in excavation
+  reports and are a direct test.
+\item \textbf{Weights and numerals.} If stroke signs are quantities
+  and weight-tier signs are weights, they should correlate with the
+  standard Harappan weight classes in contexts where both survive.
+\end{itemize}
+
+Each of these can come out against the model. That is what makes
+them worth running.
+
+\subsection{6. A bilingual}
+
+The only evidence that settles a decipherment outright is a text in
+two scripts. Meluhha was known in Mesopotamia: Akkadian sources
+name it, and an Akkadian-period cylinder seal belongs to a man
+titled interpreter of the Meluhhan language. An Indus inscription
+paired with a cuneiform caption --- a seal, a sealing, a labelled
+jar --- would test every reading at once. None is known. Until one
+is found, the realistic standard is items 1--5: readings that
+predict held-out texts and physical evidence better than chance,
+on a gate that random codebooks fail.
+
+\subsection{What this book can claim today}
+
+An open, reproducible database of the Indus corpus; a typed
+pipeline in which every number can be checked in minutes; a
+cargo-tag hypothesis stated precisely enough to be tested; and the
+first test of it, which it did not pass. That is a research
+programme, and it is worth more than a decode that cannot be
+checked.
+
 \section{The Implications}
 
 If the cargo-tag hypothesis is correct --- even partially --- the
