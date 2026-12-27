@@ -76,6 +76,7 @@ indus_seed_codebook.fsx        Seeds indus_codebook.db (write path).
 indus_lssc.fsx                 Transition entropy, LSSC scores.
 indus_bernoulli.fsx            Independence argument (assumed bounds; superseded).
 indus_null_test.fsx            Permutation test of the codebook vs random codebooks.
+indus_structure_explore.fsx    Exploratory positional / pair structure scan, split-half replicated.
 indus_bigram.fsx               Bigram structure: mapped vs unmapped signs.
 
 indus_ingest_corpus.fsx        Bulk corpus ingest (write path).
