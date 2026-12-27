@@ -135,18 +135,21 @@ readability.
 The hypothesis is tested against a normalised corpus database of
 2{,}769 signs from four sources, verified by sixteen Alloy
 assertions (all UNSAT at scope~6).
-Two Mohenjo-daro seals (M-52A and M-148A) are decoded end-to-end
+Two Mohenjo-daro seals (M-52A and M-148A) are run end-to-end
 from real CISI sign-sequence data through the Parpola--Mahadevan
-concordance into the metrological codebook.
-A mass decode of all 179~digitised inscriptions produces commodity
-assignments for 117~seals (65\%) and route assignments for
-37~(21\%), with jar goods accounting for 52\% of the corpus and
-Mesopotamia dominating the route distribution.
-A concordance bridge maps 21~Parpola signs to codebook roles across
-all five field types.
-The South route terminal produces zero hits across all 179
-inscriptions --- a structural prediction confirmed: the export hub
-does not tag supply-direction shipments.
+concordance into a proposed metrological codebook.
+Running all 179~digitised inscriptions through the same chain
+yields commodity assignments for 117~seals (65\%) and route
+assignments for 37~(21\%).
+A permutation test against 10{,}000 random codebooks per test
+(\cref{sec:null}) shows that these figures are not distinguishable
+from chance: commodity coverage is carried by the single most
+frequent sign, route coverage and commodity--route co-occurrence
+are matched by frequency-matched random codebooks, and the
+proposed terminal field shows no positional preference.
+The codebook as it stands is therefore a falsifiable hypothesis
+that its first measured test did not support, and
+\cref{sec:decode-requires} sets out what a decode would require.
 Thirteen further seals at Harappa, Kalibangan, and Rojdi are
 identified by name and await sign-sequence extraction from the
 purchased Fuls corpus.
@@ -965,8 +968,8 @@ signs, 7{,}037 bigram transitions):
 
 Of the 20 morphological parallels, the open mayig CISI digitisation
 covers Mohenjo-daro M-1 through M-184 (179 inscriptions).
-Two parallels reference seals in this range and decode from real,
-non-circular data.
+Two parallels reference seals in this range and can be run through
+the codebook from real data.
 
 \paragraph{M-52A (Kilnamandi parallel).}
 10~signs: P324, P172, P145, P050, P092, P060, P364, P122, P211,
@@ -976,7 +979,7 @@ P050~$\to$~M059 (\textbf{Mesopotamia route}),
 P122~$\to$~M099 (structural).
 Seven signs unmapped (codebook expansion candidates).
 
-\textbf{Decoded: jar goods / Mesopotamia.}
+\textbf{Codebook reading: jar goods / Mesopotamia.}
 Found at Mohenjo-daro, the primary IVC export hub.
 A Mesopotamia-bound cargo tag at the main port is predicted by the
 model.
@@ -986,18 +989,21 @@ model.
 Through concordance: P324~$\to$~M342 (\textbf{jar goods}),
 P385~$\to$~M267 (structural), P231~$\to$~M221 (unmapped).
 
-\textbf{Decoded: jar goods / domestic.}
+\textbf{Codebook reading: jar goods / domestic.}
 Three-sign inscription, three-field domestic tag --- the $n=3$
 minimal record the model predicts.
 
 \subsection{Structural confirmation}
 
-Both decoded seals produce M342 (jar goods) as commodity.
-M342 is independently the most frequent sign in the Mahadevan
-corpus ($\approx$10\% of all occurrences).
-The concordance mapped P324 to M342 on \emph{shape}, not frequency.
-The frequency match is a structural prediction confirmed by an
-independent data path.
+Both seals produce M342 (jar goods) as commodity.
+M342 is the most frequent sign in the Mahadevan corpus
+($\approx$10\% of all occurrences).
+The concordance mapped P324 to M342 on \emph{shape}, not frequency;
+but the codebook assigned M342 its commodity role with its
+frequency already known, so the match is not an independent
+confirmation. \Cref{sec:null} also finds that M342 sits at a text
+edge in 78\% of its occurrences, which is the behaviour of a
+terminal sign rather than a commodity field.
 
 \subsection{Mass decode: 179 inscriptions}
 
@@ -1056,8 +1062,10 @@ Carnelian & 4 & 2\% \\
 Jar goods (S-342) accounts for 52\% of all inscriptions ---
 consistent with its 10\% share of all \emph{sign occurrences}
 across the broader Mahadevan corpus. The single most frequent
-sign is the single most frequently traded commodity. This
-correspondence was not engineered; it emerged from the data.
+sign is assigned the single most frequently traded commodity.
+This share is a property of the sign's frequency, not of its label:
+any label placed on M342 would cover 52\% of inscriptions
+(\cref{sec:null}).
 
 \subsubsection*{Ten Wells-numbered ICIT inscriptions from the Fuls
 2019 documentation}
@@ -1164,11 +1172,12 @@ This is predicted: Mohenjo-daro is the primary export hub,
 and Mesopotamia is the primary export destination.
 
 The South terminal produces \textbf{zero} hits across all 179
-inscriptions. This was predicted in \cref{sec:prediction}
-\emph{before} the mass decode was run --- the export hub does
-not tag supply-direction shipments. The prediction is now
-confirmed against the full digitised corpus, not just the two
-originally decoded seals.
+inscriptions. This zero is fixed in advance by the concordance: no
+Parpola sign in the digitised corpus maps to M063, so the South
+terminal could not have produced a hit on this data whatever the
+seals say. It is consistent with \cref{sec:prediction} but is not
+a confirmation of it; the test is M063's distribution in the full
+multi-site corpus.
 
 The South-terminal absence is corroborated by two further
 independent enumerations of the Indus Terminal Marker class ingested
@@ -1421,7 +1430,10 @@ consistent with its absence from the Mohenjo-daro subset.
 
 \subsection{Testability}
 
-This is a falsifiable prediction. If M063 appears at Mohenjo-daro
+On the digitised Mohenjo-daro subset the absence is guaranteed by
+the concordance (no Parpola sign maps to M063), so the subset
+cannot test it. This is a falsifiable prediction for the full
+corpus. If M063 appears at Mohenjo-daro
 in the full Fuls corpus or the ICIT database, the directional
 asymmetry argument fails. If M063 appears preferentially at
 southern or coastal sites, the model gains a sixth independent
@@ -1625,6 +1637,15 @@ SQLite database.
 
 \subsection{Statistical independence of the decode}
 
+\paragraph{Status.} This section states the original argument. Its
+five probabilities are bounds assigned by reasoning, not measured
+from data, and the paths are not fully independent (paths~1 and~2
+share the codebook; paths~4 and~5 describe the civilisation, not
+the codebook, and would hold equally if the script were a
+language). \Cref{sec:null} replaces the argument with a measured
+permutation test, which the codebook does not pass. The
+calculation is kept here so the reasoning can be checked.
+
 The decode pipeline produces its result through five data paths
 that are independent under the null hypothesis (the signs encode
 language or random symbolism rather than trade metrology).
@@ -1683,10 +1704,10 @@ It is not predicted by religious symbolism.
 $p_5 \leq 0.05$.
 
 \paragraph{Joint probability.}
-The five paths are independent: each relies on a different data
-source (corpus frequency, concordance shape, findspot geography,
-cross-corpus overlap, physical weight objects).
-Under the Bernoulli product:
+The argument treated the five paths as independent, each relying
+on a different data source (corpus frequency, concordance shape,
+findspot geography, cross-corpus overlap, physical weight objects).
+Under that assumption, the Bernoulli product is:
 \begin{equation}
   \Pr(\mathcal{H}_0)
     \leq p_1 \times p_2 \times p_3 \times p_4 \times p_5
@@ -1695,18 +1716,22 @@ Under the Bernoulli product:
   \label{eq:joint-decode}
 \end{equation}
 
-One chance in thirty-two thousand.
+If the five bounds were correct and the paths independent, this
+would be one chance in thirty-two thousand. Neither condition is
+established, and the measured test in \cref{sec:null} does not
+reproduce the effect.
 
-\subsection{Numerical verification}
+\subsection{Numerical checks}
 
-The analytic result is verified by three independent methods,
+The arithmetic is checked by three methods,
 implemented in \texttt{indus\_bernoulli.fsx} (reproducible with
 \texttt{dotnet fsi}, MathNet.Numerics).
 
 \begin{enumerate}[nosep]
 \item \textbf{Monte Carlo simulation} ($10^7$ trials, seed~42):
   $\Pr(\mathcal{H}_0) = 3.07 \times 10^{-5}$, ratio to analytic
-  $= 0.982$. The simulation validates the product assumption.
+  $= 0.982$. This confirms the multiplication; it cannot test the
+  inputs, which the simulation takes as given.
 \item \textbf{Fisher's combined test}: treating each $p_i$ as an
   independent p-value, the chi-squared statistic $-2\sum\ln p_i =
   20.75$ on 10~degrees of freedom yields a combined $p = 0.023$.
@@ -1743,12 +1768,12 @@ $3.0\times$ & $7.59 \times 10^{-3}$ & $132:1$ \\
 \end{table}
 
 \noindent
-This does not prove the cargo-tag hypothesis.
-It establishes that the pattern of convergences across independent
-data paths is statistically incompatible with the null hypothesis
-at any reasonable threshold --- and that this conclusion survives
-tripling every prior in favour of the null.
-Noise scatters. Signal clusters. The decode clusters.
+The sensitivity table shows how the product moves when the assumed
+bounds move; it does not show that the bounds are right. When the
+codebook is tested directly against random codebooks on the real
+corpus (\cref{sec:null}), its coverage, co-occurrence and positional
+behaviour all fall inside the range chance produces. The
+convergences do not cluster more than noise does on this corpus.
 
 %%% ===================================================================
 \section{The Field}
@@ -2680,11 +2705,9 @@ anchors. Decoding them requires per-photograph sign-sequence
 transcription, which the OCR pipeline does not produce (Indus
 glyphs are stone-photographs, not OCR-extractable typeset text).
 The decode infrastructure is in place; the transcription work is
-the remaining gap. The Bernoulli joint-probability calculation in
-§The Statistics is conservative against this gap: it assumes the
-five Mohenjo-daro parallels do \emph{not} decode, which makes the
-$3.125 \times 10^{-5}$ joint probability strictly worse than the
-true value once the four locatable parallels are decoded.
+the remaining gap. Those texts are also the natural held-out set
+for a pre-registered test of the codebook
+(\cref{sec:decode-requires}).
 
 %%% ===================================================================
 \section{Conclusion}
@@ -2700,13 +2723,13 @@ Mesopotamian side.
 
 We have been trying to read the shipping labels as poetry.
 
-179~Mohenjo-daro inscriptions have been decoded through an
-Alloy-verified schema into a metrological codebook.
+179~Mohenjo-daro inscriptions have been run through an
+Alloy-verified schema into a proposed metrological codebook.
 117~produce at least one commodity assignment. 37~produce a
-route. 28~produce both. Jar goods accounts for 52\% of the
-corpus. Mesopotamia dominates the routes. The South terminal
-produces zero hits --- a prediction confirmed before the mass
-decode was run.
+route. 28~produce both. Tested against random codebooks of the
+same shape, none of these figures exceeds chance
+(\cref{sec:null}). The hypothesis is stated precisely enough to
+fail, and on its first measured test it did.
 
 A concordance bridge maps 21~signs across all five field types.
 Thirteen seals at Harappa, Kalibangan, and Rojdi are identified
@@ -2719,8 +2742,8 @@ The codebook has 28~entries. It will have more.
 Every new entry either strengthens the model or weakens it.
 The data will determine which.
 
-The script is not lost. It was never a script.
-It is a ledger.
+Whether the script is a ledger is still open.
+This book makes the question testable; it does not settle it.
 
 \vspace{20pt}
 \noindent\rule{0.4\linewidth}{0.4pt}
@@ -3283,10 +3306,15 @@ Script & What it reproduces \\
     through the concordance bridge. \\
 \midrule
 \texttt{indus\_bernoulli.fsx}
-  & Five-path Bernoulli independence test ($p = 3.125 \times
-    10^{-5}$), Monte Carlo validation ($10^7$ trials),
-    Fisher's combined test, Bayesian update, sensitivity
-    analysis. \\
+  & Five-path Bernoulli argument from assumed bounds
+    ($3.125 \times 10^{-5}$), Monte Carlo check of the
+    arithmetic, Fisher's combined test, Bayesian update,
+    sensitivity analysis. Superseded by
+    \texttt{indus\_null\_test.fsx}. \\
+\midrule
+\texttt{indus\_null\_test.fsx}
+  & Permutation test of the codebook against 10{,}000 random
+    codebooks per test (\cref{sec:null}). \\
 \midrule
 \texttt{indus\_lssc.fsx}
   & Transition entropy and LSSC (Latent Structural State
@@ -3504,21 +3532,23 @@ Mesopotamia.}
 
 \subsection{What did we find?}
 
-We decoded two real seals from a published digital corpus ---
-not by guessing, but by following a chain of database lookups.
+We ran two real seals from a published digital corpus through
+a chain of database lookups into our proposed codebook.
 Both produced ``jar goods'' as the commodity.
 One of them (M-52A, found at the main IVC export hub of
 Mohenjo-daro) produced a Mesopotamia route marker as well.
-The commodity assignments come from an independent codebook
-that does not know about our hypothesis.
+We then tested the codebook against thousands of random codebooks
+of the same size. The random ones did about as well. So far, the
+readings are not better than chance.
 
 We then mapped 21~signs across the entire codebook: commodities,
 routes, weights, quantities. The system is consistent.
 
-The ``South route'' sign is missing from Mohenjo-daro. This makes
-sense: Mohenjo-daro is the export hub. You do not label outgoing
-packages with ``arriving from the south.'' The missing sign is a
-prediction, not a gap.
+The ``South route'' sign is missing from Mohenjo-daro. The model
+predicts this --- you do not label outgoing packages ``arriving
+from the south'' --- but in the digitised data the sign has no
+Parpola equivalent at all, so its absence cannot yet count as
+evidence. The full multi-site corpus can test it.
 
 13~more seals at Harappa, Kalibangan, and Rojdi are identified
 and waiting for data extraction. 5~more at Mohenjo-daro are ready
@@ -3629,19 +3659,21 @@ weight, quantity, commodity, and destination. A shipping label
 in any modern airport works regardless of what language the cargo
 handler speaks. So did these.
 
-The reading we propose is testable. Decode two seals (M-52A and
-M-148A) using the codebook and the concordance: ``Unicorn Guild /
+The reading we propose is testable. Run two seals (M-52A and
+M-148A) through the codebook and the concordance: ``Unicorn Guild /
 Jar Goods / 685~grams tier / 40~units / Mesopotamia.'' Compare to
 the cuneiform record from Ur, which lists Meluhhan jar imports
 with weights in the same range. Run the same chain across
-179~mass-decoded inscriptions: 65\% produce a coherent commodity
-reading, 21\% produce a coherent route reading, the South-route
-terminal sign appears zero times in the export hub
-(predicted ahead of time --- the export hub does not tag inbound
-shipments). The probability of all of this aligning by chance is
-$3.125 \times 10^{-5}$. One in thirty-two thousand.
+179~inscriptions: 65\% produce a commodity reading and 21\% a
+route reading. Then test those numbers against random codebooks of
+the same shape (\texttt{indus\_null\_test.fsx}): the random
+codebooks match them. An earlier draft of this book reported a
+one-in-thirty-two-thousand chance of coincidence; that figure came
+from assumed probabilities, and the measured test does not support
+it.
 
-That is the claim.
+That is the claim: a precise, testable hypothesis and an open
+database to test it with --- not a decipherment.
 
 \subsection{What the book does NOT claim}
 
