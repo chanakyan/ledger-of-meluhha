@@ -13,11 +13,11 @@ Research book + reproducibility artifact.
 
 ## What
 
-The Indus Valley script (c. 2600–1900 BCE) is a metrological cargo-tag system, not a phonetic language. Five fields per inscription: merchant mark, commodity class, weight tier, quantity multiplier, trade route.
+**Hypothesis:** the Indus Valley script (c. 2600–1900 BCE) is a metrological cargo-tag system, not a phonetic language. Five fields per inscription: merchant mark, commodity class, weight tier, quantity multiplier, trade route.
 
-Two Mohenjo-daro seals (M-52A, M-148A) decoded end-to-end from real CISI sign-sequence data through the Parpola–Mahadevan concordance into a metrological codebook. Both produce jar goods as commodity — independently the most frequent sign in the Mahadevan corpus (~10% of occurrences). M-52A produces a Mesopotamia route marker, consistent with its findspot at the primary IVC export hub.
+Two Mohenjo-daro seals (M-52A, M-148A) are run end-to-end from real CISI sign-sequence data through the Parpola–Mahadevan concordance into a proposed metrological codebook. Across all 179 digitised inscriptions the codebook assigns a commodity to 65% and a route to 21%.
 
-Mass decode across 179 inscriptions: 65% commodity assignment, 21% route assignment.
+**Status: not deciphered.** A permutation test against 10,000 random codebooks per test (`indus_null_test.fsx`, book §The Null Model) finds these figures are within chance. Commodity coverage is carried by the single most frequent sign (M342), route coverage and commodity–route co-occurrence are matched by frequency-matched random codebooks, and the proposed route field shows no end-of-text preference. The codebook is a falsifiable hypothesis that its first measured test did not support. Book §What a Decode Would Require sets out the next tests.
 
 Independent research. No peer-review track. Verification protocol is in §For Journalists of the book: any quantitative claim is reproducible from the SQLite database in under ten minutes using `sqlite3` and no credentials.
 
@@ -56,7 +56,9 @@ sqlite3 indus_lssc.db     "SELECT class, COUNT(*), ROUND(AVG(entropy),4)
 
 **Alloy 6 verification before SQL.** `spec/indus_corpus.als` ships 16 assertions against the schema. All UNSAT at scope 6. SQL was written only after the schema was machine-verified consistent.
 
-**Bernoulli independence.** `indus_bernoulli.fsx` runs the joint-coincidence argument: analytic, Monte Carlo (10^7 trials), Fisher's combined probability test, Bayesian update, and sensitivity analysis. Joint probability that the five decode convergences are coincidental under generous null bounds: 3.1 × 10^-5.
+**Null-model test.** `indus_null_test.fsx` compares the codebook against uniform, frequency-matched and top-sign-included random codebooks (10,000 each, fixed seed) on coverage, co-occurrence and position. This is the measured test of the decode; the codebook does not beat it.
+
+**Bernoulli argument (superseded).** `indus_bernoulli.fsx` multiplies five *assumed* per-path bounds to 3.1 × 10^-5. The bounds are not measured and the paths are not fully independent; the null-model test replaces it. Kept so the original reasoning can be checked.
 
 **Single-file dashboard.** `ledger-of-meluhha.html` (also `src/ledger.ts` for the TypeScript source) renders the trade network, decodes seals live, filters routes by commodity. Drop `indus_corpus.db` onto the page; no server, no build step.
 
@@ -72,7 +74,8 @@ indus_decoder.fsx              Cargo-tag decoder demonstration. No args, no DB.
 indus_tn_decoder.fsx           Tamil Nadu cross-corpus decoder over real CISI data.
 indus_seed_codebook.fsx        Seeds indus_codebook.db (write path).
 indus_lssc.fsx                 Transition entropy, LSSC scores.
-indus_bernoulli.fsx            Independence argument.
+indus_bernoulli.fsx            Independence argument (assumed bounds; superseded).
+indus_null_test.fsx            Permutation test of the codebook vs random codebooks.
 indus_bigram.fsx               Bigram structure: mapped vs unmapped signs.
 
 indus_ingest_corpus.fsx        Bulk corpus ingest (write path).
