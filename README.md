@@ -133,11 +133,11 @@ Overleaf:
 
 ```
 Venugopal, R. (2026). The Ledger of Meluhha: Indus Valley
-Script as Metrological Accounting Code. Independent research
-book. Third Buyer Advisory LLC.
+Script as Metrological Accounting Code. Zenodo.
+https://doi.org/10.5281/zenodo.25731745
 ```
 
-DOI: see Zenodo deposit.
+DOI: [10.5281/zenodo.25731745](https://doi.org/10.5281/zenodo.25731745)
 
 ## License
 
