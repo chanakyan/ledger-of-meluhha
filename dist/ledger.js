@@ -10,7 +10,7 @@
 // landing page. sql.js WASM loads the DB in-browser; the dashboard renders:
 //
 //   1. Leaflet map — 22 archaeological sites, 13 trade route polylines
-//   2. Seal cards — live decode of CISI seals via Parpola sign -> codebook lookup
+//   2. Seal cards — live codebook lookup of CISI seals via Parpola sign -> codebook lookup
 //   3. D3 frequency chart — cumulative sign distribution (67 signs = 80%)
 //   4. Weight bars — binary/decimal weight tiers (base unit 0.856 g)
 //   5. Commodity manifest — clickable table; highlights matching map routes
@@ -302,7 +302,7 @@ function queryRows(db, sql) {
     return [];
 }
 // === SEAL CARDS ==============================================================
-/** Decode two CISI seals from the corpus DB. Resolution chain:
+/** Read two CISI seals through the codebook. Resolution chain:
  *  1. cisi_inscription -> Parpola sign list (from corpus DB)
  *  2. Parpola number -> signRoleMap (embedded codebook)
  *  3. role=commodity -> commodityMap, role=terminal -> routeMap */
@@ -351,7 +351,7 @@ function renderSealCards(db) {
       <div class="field-row"><span class="field-label">SIGNS</span><span class="field-value sign">${signs.join(' ')}</span></div>
       <div class="field-row"><span class="field-label">F2 COMMODITY</span><span class="field-value">${commName}</span></div>
       <div class="field-row"><span class="field-label">F5 ROUTE</span><span class="field-value">${routeName}</span></div>
-      <div class="field-row"><span class="field-label">DECODED</span><span class="field-value sign">${resolved}/${signs.length} signs</span></div>
+      <div class="field-row"><span class="field-label">IN CODEBOOK</span><span class="field-value sign">${resolved}/${signs.length} signs</span></div>
       <div class="tag-line">${commName} / ${routeName}</div>`;
         container.appendChild(card);
     }
